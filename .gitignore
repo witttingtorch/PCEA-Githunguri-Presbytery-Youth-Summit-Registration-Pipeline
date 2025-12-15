@@ -1,0 +1,12 @@
+.env
+.env.*
+*.key
+*.pem
+credentials.*
+secrets.*
+__pycache__/
+.ipynb_checkpoints/
+venv/
+__pycache__/
+*.pyc
+data/*.csv

@@ -1,0 +1,13 @@
+from oauth2client.service_account import ServiceAccountCredentials
+import gspread, os
+CRsource /home/martin/Documents/presbytrey-analysis/venv/bin/activate
+EDENTIALS_FILE = "/home/martin/Documents/presbytrey-analysis/credentials/service_account.json"
+
+CREDENTIALS_FILE = os.path.join('..','credentials','service_account.json')
+SPREADSHEET_URL = "https://docs.google.com/spreadsheets/d/1MSgKTgz5LlEJJg9f1TEVcEmzxzEXXOrXAcuejMmIDAI/edit?gid=0#gid=0"
+
+scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
+creds = ServiceAccountCredentials.from_json_keyfile_name(CREDENTIALS_FILE, scope)
+client = gspread.authorize(creds)
+ss = client.open_by_url(SPREADSHEET_URL)
+print("Works! Worksheets:", [ws.title for ws in ss.worksheets()])
