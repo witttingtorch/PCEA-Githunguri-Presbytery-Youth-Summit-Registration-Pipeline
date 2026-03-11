@@ -10,3 +10,10 @@ venv/
 __pycache__/
 *.pyc
 data/*.csv
+credentials/
+venv/
+data/
+tmp/
+os
+pd
+reports/
